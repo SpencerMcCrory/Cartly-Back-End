@@ -12,7 +12,8 @@
 
   <ItemGroup>
     <Folder Include="Controllers\" />
-    <Folder Include="Infrastructure\" />
+    <Folder Include="Infrastructure\MSSQL\Models\" />
+    <Folder Include="Infrastructure\MSSQL\Queries\" />
     <Folder Include="Ports\Routes\" />
   </ItemGroup>
 
