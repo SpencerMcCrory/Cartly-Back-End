@@ -3,6 +3,7 @@
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
     using System.Collections.Generic;
+    using System.Text.Json.Serialization;
 
     public class Product
     {
@@ -22,8 +23,13 @@
         public string ImageURL { get; set; }
 
         // Navigation Properties
+        [JsonIgnore]
         public Category Category { get; set; }
+
+        [JsonIgnore]
         public ICollection<OrderItem> OrderItems { get; set; }
+
+        [JsonIgnore]
         public ICollection<CartItem> CartItems { get; set; }
     }
 
