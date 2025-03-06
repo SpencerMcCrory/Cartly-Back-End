@@ -65,7 +65,7 @@ namespace Cartly_Backend.Controllers
                 return BadRequest(ModelState);
 
             // Check if email already exists
-            var existingUser =_userQueries.GetUserByEmail(registerDto.Email);
+            var existingUser =_authQueries.GetUserByEmail(registerDto.Email);
             
             if (existingUser != null)
                 return BadRequest(new { message = "Email already registered." });
@@ -83,7 +83,7 @@ namespace Cartly_Backend.Controllers
                 Role = "User"
             };
             
-            _userQueries.CreateUser(newUser);
+            _authQueries.CreateUser(newUser);
             
             return Ok(new { message = "User registered successfully." });
         }
