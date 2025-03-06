@@ -15,14 +15,28 @@ namespace Cartly_Backend.Infrastructure.MSSQL.Queries
             _productBusinessLogic = productBusinessLogic;
         }
 
-        public async Task<Product> UpdateProductAsync(Product existingProduct, Product updatedProduct)
+        public async Task<Product> UpdateProduct(Product existingProduct, Product updatedProduct)
         {
-            // Update product details
+            // Update product details in business logic
             existingProduct = _productBusinessLogic.UpdateProduct(existingProduct, updatedProduct);
 
             _context.Products.Update(existingProduct);
             await _context.SaveChangesAsync();
             return existingProduct; 
-        }     
+        }
+
+        public async Task AddProduct(Product newProduct)
+        {
+            var existingProduct = await _context.Products.FindAsync(newProduct.ProductID);
+            
+            //Check if Id already exists
+            if (existingProduct != null)
+            {
+                throw new Exception("A product with this ID already exists.");
+            }
+
+            await _context.Products.AddAsync(newProduct);
+            await _context.SaveChangesAsync();
+        }
     }
 }
