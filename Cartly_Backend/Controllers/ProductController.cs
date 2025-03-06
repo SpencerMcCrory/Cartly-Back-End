@@ -1,4 +1,4 @@
-﻿using Cartly_Backend.Infrastructure.MSSQL.Models;
+using Cartly_Backend.Infrastructure.MSSQL.Models;
 using Cartly_Backend.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Cartly_Backend.Infrastructure.MSSQL;
@@ -13,18 +13,6 @@ namespace Cartly_Backend.Controllers
                 throw new ArgumentException("Discount percentage must be between 0 and 100.");
 
             return price - (price * discountPercentage / 100);
-        }
-
-        public Product UpdateProduct(Product existingProduct, Product updatedProduct)
-        {
-            existingProduct.Name = updatedProduct.Name;
-            existingProduct.Description = updatedProduct.Description;
-            existingProduct.Price = updatedProduct.Price;
-            existingProduct.Stock = updatedProduct.Stock;
-            existingProduct.ImageURL = updatedProduct.ImageURL;
-            existingProduct.CategoryID = updatedProduct.CategoryID;
-
-            return existingProduct;
         }
     }
 }
