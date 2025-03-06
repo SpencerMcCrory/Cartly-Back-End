@@ -14,13 +14,12 @@ namespace Cartly_Backend.Ports.Routes
     {
         private readonly AdminProductQueries _adminProductQueries;
         private readonly ProductQueries _productQueries;
-        private readonly ProductController _productBusinessLogic;
 
-        public AdminProducts(AdminProductQueries adminProductQueries, ProductQueries productQueries, ProductController productBusinessLogic)
+        public AdminProducts(AdminProductQueries adminProductQueries, ProductQueries productQueries)
         {
             _adminProductQueries = adminProductQueries;
             _productQueries = productQueries;
-            _productBusinessLogic = productBusinessLogic;
+
         }
 
         [HttpPut("edit/{id}")]
