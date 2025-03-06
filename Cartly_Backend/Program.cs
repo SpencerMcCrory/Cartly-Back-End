@@ -31,18 +31,19 @@ if (string.IsNullOrEmpty(connectionString))
 builder.Services.AddDbContext<CartlyDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// Register Business Logic Services
-builder.Services.AddScoped<ProductQueries>();  // Keep queries but remove controller
+// Register Queries
+builder.Services.AddScoped<ProductQueries>();  
 builder.Services.AddScoped<UserQueries>();
-
-
-
-// Register Business Logic and Queries
-builder.Services.AddScoped<ProductController>();  
 builder.Services.AddScoped<ProductQueries>();
 builder.Services.AddScoped<AdminProductQueries>();
-builder.Services.AddScoped<CartController>();
 builder.Services.AddScoped<CartQueries>();
+
+
+
+// Register Business Logic services
+builder.Services.AddScoped<ProductController>();  
+builder.Services.AddScoped<CartController>();
+
 
 builder.Services.AddControllers();
 

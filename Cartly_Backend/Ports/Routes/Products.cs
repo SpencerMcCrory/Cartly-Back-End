@@ -21,14 +21,14 @@ namespace Cartly_Backend.Ports
         [HttpGet]
         public async Task<IActionResult> GetAllProducts()
         {
-            var products = await _productQueries.GetAllProductsAsync();
+            var products = await _productQueries.GetAllProducts();
             return Ok(products);
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetProductById(string id)
         {
-            var product = await _productQueries.GetProductByIdAsync(id);
+            var product = await _productQueries.GetProductById(id);
             if (product == null) return NotFound();
             return Ok(product);
         }

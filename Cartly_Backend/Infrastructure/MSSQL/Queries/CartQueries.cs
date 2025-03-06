@@ -17,7 +17,7 @@ namespace Cartly_Backend.Infrastructure.MSSQL.Queries
 
         public async Task AddItemToCart(string cartId, string productId, int quantity)
         {
-            // ✅ Check if the Product Exists
+            // Check if the Product Exists
             var product = await _context.Products.FindAsync(productId);
             if (product == null)
             {
