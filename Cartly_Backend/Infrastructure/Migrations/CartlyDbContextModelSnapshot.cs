@@ -36,7 +36,8 @@ namespace Cartly_Backend.Infrastructure.Migrations
 
                     b.HasKey("CartID");
 
-                    b.HasIndex("UserID");
+                    b.HasIndex("UserID")
+                        .IsUnique();
 
                     b.ToTable("Carts");
                 });
@@ -180,7 +181,8 @@ namespace Cartly_Backend.Infrastructure.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("ImageURL")
                         .IsRequired()
@@ -209,7 +211,6 @@ namespace Cartly_Backend.Infrastructure.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Address")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
@@ -225,7 +226,6 @@ namespace Cartly_Backend.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Phone")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Role")
@@ -240,8 +240,8 @@ namespace Cartly_Backend.Infrastructure.Migrations
             modelBuilder.Entity("Cartly_Backend.Infrastructure.MSSQL.Models.Cart", b =>
                 {
                     b.HasOne("Cartly_Backend.Infrastructure.MSSQL.Models.User", "User")
-                        .WithMany("Carts")
-                        .HasForeignKey("UserID")
+                        .WithOne("Cart")
+                        .HasForeignKey("Cartly_Backend.Infrastructure.MSSQL.Models.Cart", "UserID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -346,7 +346,7 @@ namespace Cartly_Backend.Infrastructure.Migrations
 
             modelBuilder.Entity("Cartly_Backend.Infrastructure.MSSQL.Models.User", b =>
                 {
-                    b.Navigation("Carts");
+                    b.Navigation("Cart");
 
                     b.Navigation("Orders");
                 });

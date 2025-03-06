@@ -56,6 +56,38 @@ namespace Cartly_Backend.Controllers
             return Ok(new { token = userToken });
         }
 
+        
+        
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] UserRegisterDto registerDto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            // Check if email already exists
+            var existingUser =_userQueries.GetUserByEmail(registerDto.Email);
+            
+            if (existingUser != null)
+                return BadRequest(new { message = "Email already registered." });
+
+            // Hash password
+            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(registerDto.Password);
+
+            // Create user
+            var newUser = new User
+            {
+                UserID = Guid.NewGuid().ToString(), 
+                Name = registerDto.FullName,
+                Email = registerDto.Email,
+                Password = hashedPassword,
+                Role = "User"
+            };
+            
+            _userQueries.CreateUser(newUser);
+            
+            return Ok(new { message = "User registered successfully." });
+        }
+
 
 
 
