@@ -1,4 +1,6 @@
 using Cartly_Backend.Infrastructure.MSSQL;
+using Cartly_Backend.Infrastructure.MSSQL.Queries;
+using Cartly_Backend.Controllers;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -25,6 +27,12 @@ if (string.IsNullOrEmpty(connectionString))
 // Register CartlyDbContext
 builder.Services.AddDbContext<CartlyDbContext>(options =>
     options.UseSqlServer(connectionString));
+
+
+// Register Business Logic Services
+builder.Services.AddScoped<ProductController>();  // ? Ensure this is registered
+builder.Services.AddScoped<ProductQueries>();
+builder.Services.AddScoped<AdminProductQueries>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
