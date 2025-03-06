@@ -1,4 +1,4 @@
-﻿namespace Cartly_Backend.Infrastructure.MSSQL.Models
+namespace Cartly_Backend.Infrastructure.MSSQL.Models
 {
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
@@ -21,7 +21,7 @@
         public float Price { get; set; }
 
         [Required(ErrorMessage = "The Stock field is required.")]
-        [Range(0, int.MaxValue, ErrorMessage = "Stock cannot be negative.")]    
+        [Range(0, int.MaxValue, ErrorMessage = "Stock cannot be negative.")]
         public int Stock { get; set; }
 
         [ForeignKey("Category")]

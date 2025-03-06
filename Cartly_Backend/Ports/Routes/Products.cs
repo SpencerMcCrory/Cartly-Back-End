@@ -1,4 +1,4 @@
-﻿using Cartly_Backend.Controllers;
+using Cartly_Backend.Controllers;
 using Cartly_Backend.Infrastructure.MSSQL.Models;
 using Cartly_Backend.Infrastructure.MSSQL.Queries;
 using Microsoft.AspNetCore.Mvc;
@@ -9,12 +9,10 @@ namespace Cartly_Backend.Ports
     [ApiController]
     public class Products : ControllerBase  
     {
-        private readonly ProductController _productService;
         private readonly ProductQueries _productQueries;
 
-        public Products(ProductController productService, ProductQueries productQueries)
+        public Products(ProductQueries productQueries)
         {
-            _productService = productService;
             _productQueries = productQueries;
         }
 

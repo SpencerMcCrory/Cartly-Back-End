@@ -1,11 +1,14 @@
+using System.Text;
 using Cartly_Backend.Infrastructure.MSSQL;
 using Cartly_Backend.Infrastructure.MSSQL.Queries;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+
 using Cartly_Backend.Controllers;
+
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
 
 // Get the current environment (Development, Production, or Testing)
 var environment = builder.Environment.EnvironmentName;
@@ -24,20 +27,54 @@ if (string.IsNullOrEmpty(connectionString))
     throw new InvalidOperationException("Database connection string is missing.");
 }
 
-// Register CartlyDbContext
+// Register DbContext
 builder.Services.AddDbContext<CartlyDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-
-// Register Business Logic Services
-builder.Services.AddScoped<ProductController>();  // ? Ensure this is registered
+// Register Queries
+builder.Services.AddScoped<ProductQueries>();  
+builder.Services.AddScoped<AuthQueries>();
 builder.Services.AddScoped<ProductQueries>();
 builder.Services.AddScoped<AdminProductQueries>();
+builder.Services.AddScoped<CartQueries>();
+builder.Services.AddScoped<ProfileQueries>();
+
+
+
+
+// Register Business Logic services
+builder.Services.AddScoped<ProductController>();  
+builder.Services.AddScoped<CartController>();
+builder.Services.AddScoped<ProfileController>();
+
+
 
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
+// Learn more about configuring Swagger/OpenAPI
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    })
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            ValidAudience = builder.Configuration["Jwt:Issuer"],
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
+        };
+    });
+
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
@@ -50,6 +87,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();  // ✅ Moved here after `app` is built
 app.UseAuthorization();
 
 app.MapControllers();
