@@ -4,6 +4,7 @@
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
     using System.Collections.Generic;
+    using System.Text.Json.Serialization;
 
     public class Cart
     {
@@ -16,7 +17,9 @@
         public DateTime CreatedAt { get; set; }
 
         // Navigation Properties
+        [JsonIgnore]
         public User User { get; set; }
+        [JsonIgnore]
         public ICollection<CartItem> CartItems { get; set; }
     }
 
