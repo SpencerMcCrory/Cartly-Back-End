@@ -1,4 +1,4 @@
-﻿using Cartly_Backend.Controllers;
+using Cartly_Backend.Controllers;
 using Cartly_Backend.Infrastructure.MSSQL.Models;
 using Cartly_Backend.Infrastructure.MSSQL.Queries;
 using Microsoft.AspNetCore.Mvc;

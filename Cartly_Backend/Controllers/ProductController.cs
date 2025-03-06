@@ -1,4 +1,4 @@
-﻿using Cartly_Backend.Infrastructure.MSSQL.Models;
+using Cartly_Backend.Infrastructure.MSSQL.Models;
 using Cartly_Backend.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Cartly_Backend.Infrastructure.MSSQL;

@@ -1,4 +1,4 @@
-﻿namespace Cartly_Backend.Infrastructure.MSSQL.Models
+namespace Cartly_Backend.Infrastructure.MSSQL.Models
 {
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;

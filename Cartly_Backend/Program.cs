@@ -2,6 +2,9 @@ using System.Text;
 using Cartly_Backend.Infrastructure.MSSQL;
 using Cartly_Backend.Infrastructure.MSSQL.Queries;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+
+using Cartly_Backend.Controllers;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
@@ -32,6 +35,14 @@ builder.Services.AddDbContext<CartlyDbContext>(options =>
 builder.Services.AddScoped<ProductQueries>();  // Keep queries but remove controller
 builder.Services.AddScoped<UserQueries>();
 
+
+
+// Register Business Logic and Queries
+builder.Services.AddScoped<ProductController>();  
+builder.Services.AddScoped<ProductQueries>();
+builder.Services.AddScoped<AdminProductQueries>();
+builder.Services.AddScoped<CartController>();
+builder.Services.AddScoped<CartQueries>();
 
 builder.Services.AddControllers();
 
