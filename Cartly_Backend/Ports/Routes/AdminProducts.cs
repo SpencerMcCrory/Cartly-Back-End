@@ -31,7 +31,7 @@ namespace Cartly_Backend.Ports.Routes
                 return BadRequest(ModelState);
             }
 
-            var existingProduct = await _productQueries.GetProductByIdAsync(id);
+            var existingProduct = await _productQueries.GetProductById(id);
             if (existingProduct == null)
             {
                 return NotFound("Product not found.");
@@ -39,7 +39,7 @@ namespace Cartly_Backend.Ports.Routes
 
             try
             {
-                var updated = await _adminProductQueries.UpdateProductAsync(existingProduct, updatedProduct);
+                var updated = await _adminProductQueries.UpdateProduct(existingProduct, updatedProduct);
                 return Ok(new { message = "Product updated successfully!", product = updated });
             }
             catch (Exception ex)
@@ -47,5 +47,28 @@ namespace Cartly_Backend.Ports.Routes
                 return StatusCode(500, "Error updating product: " + ex.Message);
             }
         }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateProduct([FromBody] Product newProduct)
+        {
+            // Validate the request
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            try
+            {
+                // Add the product to the database
+                await _adminProductQueries.AddProduct(newProduct);
+
+                return StatusCode(201, new { message = "Product created successfully!", product = newProduct });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Error creating product: " + ex.Message);
+            }
+        }
+
     }
 }
