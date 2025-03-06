@@ -1,5 +1,6 @@
 ﻿using Cartly_Backend.Controllers;
 using Cartly_Backend.Infrastructure.MSSQL.Models;
+using Microsoft.EntityFrameworkCore;
 namespace Cartly_Backend.Infrastructure.MSSQL.Queries
 {
     public class ProfileQueries
@@ -29,5 +30,26 @@ namespace Cartly_Backend.Infrastructure.MSSQL.Queries
             _context.Users.Update(updatedUserProfile);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<User> GetUserProfile(string userId)
+        {
+            var user = await _context.Users
+                .Include(u => u.Orders)
+                    .ThenInclude(o => o.Payment) // Ensures Payment method is included
+                .Where(u => u.UserID == userId)
+                .FirstOrDefaultAsync();
+
+            if (user == null) return null;
+
+            // Ensure Orders are explicitly included in the response
+            user.Orders = await _context.Orders
+                .Where(o => o.UserID == userId)
+                .Include(o => o.Payment) // Includes Payment details
+                .ToListAsync();
+
+            return user;
+        }
+
+
     }
 }

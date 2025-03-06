@@ -33,5 +33,16 @@ namespace Cartly_Backend.Ports.Routes
                 return BadRequest(new { error = ex.Message });
             }
         }
+
+        [HttpGet("{userId}")]
+        public async Task<IActionResult> GetUserProfile(string userId)
+        {
+            var userProfile = await _profileQueries.GetUserProfile(userId);
+            if (userProfile == null)
+            {
+                return NotFound(new { error = "User not found." });
+            }
+            return Ok(userProfile);
+        }
     }
 }
