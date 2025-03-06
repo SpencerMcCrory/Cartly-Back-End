@@ -14,5 +14,17 @@ namespace Cartly_Backend.Controllers
 
             return price - (price * discountPercentage / 100);
         }
+
+        public Product UpdateProduct(Product existingProduct, Product updatedProduct)
+        {
+            existingProduct.Name = updatedProduct.Name;
+            existingProduct.Description = updatedProduct.Description;
+            existingProduct.Price = updatedProduct.Price;
+            existingProduct.Stock = updatedProduct.Stock;
+            existingProduct.ImageURL = updatedProduct.ImageURL;
+            existingProduct.CategoryID = updatedProduct.CategoryID;
+
+            return existingProduct;
+        }
     }
 }
