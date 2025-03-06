@@ -43,10 +43,10 @@ namespace Cartly_Backend.Infrastructure.MSSQL.Queries
         public async Task<List<Order>> GetPurchaseHistoryAsync()
         {
             return await _context.Orders
-                .Include(o => o.User) // ✅ Includes user info
-                .Include(o => o.OrderItems) // ✅ Includes order items
-                    .ThenInclude(oi => oi.Product) // ✅ Includes product info
-                .OrderByDescending(o => o.OrderDate) // ✅ Shows most recent orders first
+                .Include(o => o.User) // Includes user info
+                .Include(o => o.OrderItems) // Includes order items
+                    .ThenInclude(oi => oi.Product) // Includes product info
+                .OrderByDescending(o => o.OrderDate) // Shows most recent orders first
                 .ToListAsync();
         }
 
