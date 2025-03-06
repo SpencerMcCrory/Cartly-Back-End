@@ -29,10 +29,12 @@ builder.Services.AddDbContext<CartlyDbContext>(options =>
     options.UseSqlServer(connectionString));
 
 
-// Register Business Logic Services
-builder.Services.AddScoped<ProductController>();  // ? Ensure this is registered
+// Register Business Logic and Queries
+builder.Services.AddScoped<ProductController>();  
 builder.Services.AddScoped<ProductQueries>();
 builder.Services.AddScoped<AdminProductQueries>();
+builder.Services.AddScoped<CartController>();
+builder.Services.AddScoped<CartQueries>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
