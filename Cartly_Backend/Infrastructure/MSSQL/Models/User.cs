@@ -3,6 +3,7 @@
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
     using System.Collections.Generic;
+    using System.Text.Json.Serialization;
 
     public class User
     {
@@ -23,7 +24,9 @@
         public string Role { get; set; } = "User";
 
         // Navigation Properties
+        [JsonIgnore]
         public ICollection<Order>? Orders { get; set; }
+        [JsonIgnore]
         public Cart? Cart { get; set; }
     }
 

@@ -33,16 +33,20 @@ builder.Services.AddDbContext<CartlyDbContext>(options =>
 
 // Register Queries
 builder.Services.AddScoped<ProductQueries>();  
-builder.Services.AddScoped<UserQueries>();
+builder.Services.AddScoped<AuthQueries>();
 builder.Services.AddScoped<ProductQueries>();
 builder.Services.AddScoped<AdminProductQueries>();
 builder.Services.AddScoped<CartQueries>();
+builder.Services.AddScoped<ProfileQueries>();
+
 
 
 
 // Register Business Logic services
 builder.Services.AddScoped<ProductController>();  
 builder.Services.AddScoped<CartController>();
+builder.Services.AddScoped<ProfileController>();
+
 
 
 builder.Services.AddControllers();

@@ -3,11 +3,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Cartly_Backend.Infrastructure.MSSQL.Queries
 {
-    public class UserQueries
+    public class AuthQueries
     {
         private readonly CartlyDbContext _context;
 
-        public UserQueries(CartlyDbContext context)
+        public AuthQueries(CartlyDbContext context)
         {
             _context = context;
         }

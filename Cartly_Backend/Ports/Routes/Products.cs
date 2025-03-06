@@ -9,12 +9,10 @@ namespace Cartly_Backend.Ports
     [ApiController]
     public class Products : ControllerBase  
     {
-        private readonly ProductController _productService;
         private readonly ProductQueries _productQueries;
 
-        public Products(ProductController productService, ProductQueries productQueries)
+        public Products(ProductQueries productQueries)
         {
-            _productService = productService;
             _productQueries = productQueries;
         }
 

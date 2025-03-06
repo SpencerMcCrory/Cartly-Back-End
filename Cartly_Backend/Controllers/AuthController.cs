@@ -14,12 +14,12 @@ namespace Cartly_Backend.Controllers
     [ApiController]
     public class AuthController : ControllerBase
     {
-        private readonly UserQueries _userQueries;
+        private readonly AuthQueries _authQueries;
         private readonly IConfiguration _config;
 
-        public AuthController(UserQueries userQueries, IConfiguration config)
+        public AuthController(AuthQueries authQueries, IConfiguration config)
         {
-            _userQueries = userQueries;
+            _authQueries = authQueries;
             _config = config;
         }
 
@@ -41,7 +41,7 @@ namespace Cartly_Backend.Controllers
             }
 
             // Check the database for a user
-            var user = _userQueries.GetUserByEmail(login.Email);
+            var user = _authQueries.GetUserByEmail(login.Email);
             if (user == null)
             {
                 return Unauthorized(new { message = "Invalid email or password" });
