@@ -7,7 +7,7 @@
 
     public class User
     {
-        [Key]
+        [Key] 
         public string UserID { get; set; }
 
         [Required]
@@ -19,9 +19,9 @@
         [Required]
         public string Password { get; set; }
 
-        public string Address { get; set; }
-        public string Phone { get; set; }
-        public string Role { get; set; }
+        public string? Address { get; set; }
+        public string? Phone { get; set; }
+        public string Role { get; set; } = "User";
 
         // Navigation Properties
         [JsonIgnore]
