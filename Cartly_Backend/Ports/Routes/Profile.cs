@@ -1,5 +1,5 @@
-﻿using Cartly_Backend.Infrastructure.MSSQL.Models;
-using Cartly_Backend.Infrastructure.MSSQL.Queries;
+﻿using Cartly_Backend.Infrastructure.Interfaces;
+using Cartly_Backend.Infrastructure.MSSQL.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,14 +9,15 @@ namespace Cartly_Backend.Ports.Routes
     [ApiController]
     public class Profile : ControllerBase
     {
-        private readonly ProfileQueries _profileQueries;
-        public Profile(ProfileQueries profileQueries)
+
+        private readonly IProfile _profile;
+        public Profile(IProfile profile)
         {
-            _profileQueries = profileQueries;
+            _profile = profile;
         }
 
         [HttpPut("edit/{userId}")]
-        public async Task<IActionResult> UpdateUserProfile(string userId, [FromBody] User user)
+        public async Task<IActionResult> UpdateUserProfileAsync(string userId, [FromBody] User user)
         {
             if (!ModelState.IsValid)
             {
@@ -25,13 +26,35 @@ namespace Cartly_Backend.Ports.Routes
 
             try
             {
-                await _profileQueries.UpdateUserProfile(userId, user.Name, user.Address, user.Phone);
-                return Ok(new { message = "User profile updated successfully!" });
+                var updatedUser = await _profile.UpdateUserProfile(userId, user.Name, user.Address, user.Phone);
+                return Ok(new { message = "User profile updated successfully!", updatedUser });
             }
             catch (Exception ex)
             {
                 return BadRequest(new { error = ex.Message });
             }
+        }
+
+        [HttpGet("{userId}")]
+        public async Task<IActionResult> GetUserProfileAsync(string userId)
+        {
+            var userProfile = await _profile.GetProfileAsync(userId);
+            if (userProfile == null)
+            {
+                return NotFound(new { error = "User not found." });
+            }
+            return Ok(userProfile);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetProfileWithOrdersAsync([FromQuery] string userId)
+        {
+            var profile = await _profile.GetProfileWithOrdersAsync(userId);
+
+            if (profile == null)
+                return NotFound("User not found.");
+
+            return Ok(profile);
         }
     }
 }
