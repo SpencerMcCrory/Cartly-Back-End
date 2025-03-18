@@ -7,6 +7,7 @@ using Cartly_Backend.Controllers;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Cartly_Backend.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,7 +38,6 @@ builder.Services.AddScoped<AuthQueries>();
 builder.Services.AddScoped<ProductQueries>();
 builder.Services.AddScoped<AdminProductQueries>();
 builder.Services.AddScoped<CartQueries>();
-builder.Services.AddScoped<ProfileQueries>();
 
 
 
@@ -45,7 +45,10 @@ builder.Services.AddScoped<ProfileQueries>();
 // Register Business Logic services
 builder.Services.AddScoped<ProductController>();  
 builder.Services.AddScoped<CartController>();
-builder.Services.AddScoped<ProfileController>();
+
+// Propery dependency injection
+// Register dependencies
+Dependencies.Configure(builder.Services);
 
 
 
