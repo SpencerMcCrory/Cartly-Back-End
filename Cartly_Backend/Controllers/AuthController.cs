@@ -37,7 +37,7 @@ namespace Cartly_Backend.Controllers
                 };
 
                 var token = GenerateJwtToken(adminUser);
-                return Ok(new { token });
+                return Ok(new { token, user = adminUser }); // Return both token and user info
             }
 
             // Check the database for a user
@@ -53,9 +53,8 @@ namespace Cartly_Backend.Controllers
             }
 
             var userToken = GenerateJwtToken(user);
-            return Ok(new { token = userToken });
+            return Ok(new { token = userToken, user }); // Return both token and user info
         }
-
         
         
         [HttpPost("register")]
