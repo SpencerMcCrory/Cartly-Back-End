@@ -19,16 +19,8 @@ builder.Configuration
     .AddJsonFile($"appsettings.{environment}.json", optional: true, reloadOnChange: true)
     .AddEnvironmentVariables();
 
-// Retrieve the connection string from appsettings
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-if (string.IsNullOrEmpty(connectionString))
-{
-    throw new InvalidOperationException("Database connection string is missing.");
-}
 
-// Register DbContext with SQL Server connection
-builder.Services.AddDbContext<CartlyDbContext>(options =>
-    options.UseSqlServer(connectionString));
+
 
 // Register Queries with Scoped lifetime
 builder.Services.AddScoped<ProductQueries>();
@@ -39,9 +31,9 @@ builder.Services.AddScoped<AdminProductQueries>();
 builder.Services.AddScoped<ProductController>();
 
 
-// Propery dependency injection
-// Register dependencies
-Dependencies.Configure(builder.Services);
+// Proper dependency injection
+// Register dependencies + database
+Dependencies.Configure(builder.Services, builder.Configuration);
 
 // Register MVC Controllers
 builder.Services.AddControllers();
