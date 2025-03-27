@@ -1,6 +1,7 @@
 ﻿using Cartly_Backend.Controllers;
 using ModelCart = Cartly_Backend.Infrastructure.MSSQL.Models;
 using Microsoft.EntityFrameworkCore;
+using Cartly_Backend.Infrastructure.MSSQL.Models;
 
 namespace Cartly_Backend.Infrastructure.MSSQL.Queries
 {
@@ -39,7 +40,33 @@ namespace Cartly_Backend.Infrastructure.MSSQL.Queries
             await _context.SaveChangesAsync();
         }
 
+        public async Task<string?> GetCartIdForUserAsync(string userId)
+        {
+            return await _context.Carts
+                .Where(c => c.UserID == userId)
+                .Select(c => c.CartID)
+                .FirstOrDefaultAsync();
+        }
 
+        public async Task<List<CartItem>> GetCartItemsAsync(string cartId)
+        {
+            return await _context.CartItems
+                .Include(ci => ci.Product)
+                .Where(ci => ci.CartID == cartId)
+                .ToListAsync();
+        }
 
+        public async Task AddOrderAsync(Order order)
+        {
+            await _context.Orders.AddAsync(order);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task ClearCartAsync(string cartId)
+        {
+            var items = _context.CartItems.Where(i => i.CartID == cartId);
+            _context.CartItems.RemoveRange(items);
+            await _context.SaveChangesAsync();
+        }
     }
 }
