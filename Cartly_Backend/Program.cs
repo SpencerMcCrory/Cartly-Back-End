@@ -90,6 +90,7 @@ var app = builder.Build();
 // Configure the HTTP request pipeline for Development environment
 if (app.Environment.IsDevelopment())
 {
+    app.UseDeveloperExceptionPage();
     app.UseSwagger();
     app.UseSwaggerUI();
 }

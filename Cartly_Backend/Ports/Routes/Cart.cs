@@ -66,7 +66,7 @@ namespace Cartly_Backend.Ports.Routes
         }
 
         //check out without user jwt validation
-        [HttpPost("checkout")]
+        [HttpPost("checkout-guest")]
         public async Task<IActionResult> CompletePurchase([FromBody] string userId)
         {
             if (string.IsNullOrEmpty(userId))
