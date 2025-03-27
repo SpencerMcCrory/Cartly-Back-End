@@ -29,5 +29,28 @@ namespace Cartly_Backend.Controllers
                 Quantity = quantity
             };
         }
+
+        public Order CompletePurchase(Cart cart, List<CartItem> items)
+        {
+            if (items == null || !items.Any())
+                throw new Exception("Cart is empty.");
+
+            return new Order
+            {
+                OrderID = Guid.NewGuid().ToString(),
+                UserID = cart.UserID,
+                OrderDate = DateTime.UtcNow,
+                TotalPrice = items.Sum(i => i.Quantity * (i.Product?.Price ?? 0)),
+                OrderItems = items.Select(i => new OrderItem
+                {
+                    OrderItemID = Guid.NewGuid().ToString(),
+                    ProductID = i.ProductID,
+                    Quantity = i.Quantity,
+                    PriceAtPurchase = i.Product?.Price ?? 0
+                }).ToList()
+            };
+        }
+
+
     }
 }
