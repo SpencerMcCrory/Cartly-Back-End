@@ -1,4 +1,5 @@
-﻿using Cartly_Backend.Infrastructure.MSSQL.Models;
+﻿using Cartly_Backend.Infrastructure.Interfaces;
+using Cartly_Backend.Infrastructure.MSSQL.Models;
 using Cartly_Backend.Infrastructure.MSSQL.Queries;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -9,12 +10,13 @@ namespace Cartly_Backend.Ports.Routes
     [ApiController]
     public class Cart : ControllerBase
     {
-        private readonly CartQueries _cartQueries;
 
-        public Cart(CartQueries cartQueries)
+        private readonly ICart _cart;
+        public Cart(ICart cart)
         {
-            _cartQueries = cartQueries;
+            _cart = cart;
         }
+
 
         [HttpPost("add")]
         public async Task<IActionResult> AddToCart([FromBody] CartItem newCartItem)
@@ -27,7 +29,7 @@ namespace Cartly_Backend.Ports.Routes
             try
             {
                 // call AddItemToCart
-                await _cartQueries.AddItemToCart(newCartItem.CartID, newCartItem.ProductID, newCartItem.Quantity);
+                await _cart.AddItemToCart(newCartItem.CartID, newCartItem.ProductID, newCartItem.Quantity);
 
                 return Ok(new { message = "Item added to cart successfully!", cartItem = newCartItem });
             }
