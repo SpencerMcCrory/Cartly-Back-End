@@ -7,7 +7,7 @@ namespace Cartly_Backend.Ports
 {
     [Route("api/products")]
     [ApiController]
-    public class Products : ControllerBase  
+    public class Products : ControllerBase
     {
         private readonly ProductQueries _productQueries;
 
@@ -29,6 +29,21 @@ namespace Cartly_Backend.Ports
             var product = await _productQueries.GetProductById(id);
             if (product == null) return NotFound();
             return Ok(product);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteProduct(string id)
+        {
+            var product = await _productQueries.GetProductById(id);
+            if (product == null)
+            {
+                return NotFound("Product not found.");
+            }
+
+            // Call your business logic to delete the product
+            await _productQueries.DeleteProduct(product);
+
+            return Ok("Product deleted successfully.");
         }
     }
 }
