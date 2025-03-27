@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Cartly_Backend.Infrastructure.MSSQL.Queries;
 using Cartly_Backend.Controllers;
 using Microsoft.EntityFrameworkCore;
+using Cartly_Backend.Infrastructure.Gemini;
 
 namespace Cartly_Backend.Infrastructure
 {
@@ -35,6 +36,11 @@ namespace Cartly_Backend.Infrastructure
             //Register business Logic
             services.AddScoped<ProfileController>();
             services.AddScoped<CartController>();
+
+            //Gemini
+            services.Configure<GeminiConfig>(config.GetSection("Gemini"));
+            services.AddHttpClient<IRecommendationAI, RecommendationAI>();
+
         }
     }
 }
