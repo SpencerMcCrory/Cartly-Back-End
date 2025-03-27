@@ -34,11 +34,10 @@ builder.Services.AddDbContext<CartlyDbContext>(options =>
 builder.Services.AddScoped<ProductQueries>();
 builder.Services.AddScoped<AuthQueries>();
 builder.Services.AddScoped<AdminProductQueries>();
-builder.Services.AddScoped<CartQueries>();
 
 // Register Business Logic services (Controllers)
 builder.Services.AddScoped<ProductController>();
-builder.Services.AddScoped<CartController>();
+
 
 // Propery dependency injection
 // Register dependencies
