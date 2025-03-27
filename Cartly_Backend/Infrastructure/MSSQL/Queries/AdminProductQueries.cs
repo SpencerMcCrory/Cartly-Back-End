@@ -1,5 +1,6 @@
 ﻿using Cartly_Backend.Controllers;
 using Cartly_Backend.Infrastructure.MSSQL.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 
 namespace Cartly_Backend.Infrastructure.MSSQL.Queries
@@ -38,5 +39,16 @@ namespace Cartly_Backend.Infrastructure.MSSQL.Queries
             await _context.Products.AddAsync(newProduct);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<List<Order>> GetPurchaseHistoryAsync()
+        {
+            return await _context.Orders
+                .Include(o => o.User) // Includes user info
+                .Include(o => o.OrderItems) // Includes order items
+                    .ThenInclude(oi => oi.Product) // Includes product info
+                .OrderByDescending(o => o.OrderDate) // Shows most recent orders first
+                .ToListAsync();
+        }
+
     }
 }

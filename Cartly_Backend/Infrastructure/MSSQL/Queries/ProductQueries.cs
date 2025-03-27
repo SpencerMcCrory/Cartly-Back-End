@@ -23,6 +23,12 @@ namespace Cartly_Backend.Infrastructure.MSSQL.Queries
         {
             return await _context.Products.Include(p => p.Category).FirstOrDefaultAsync(p => p.ProductID == id);
         }
+        
+        public async Task DeleteProduct(Product product)
+        {
+            _context.Products.Remove(product);
+            await _context.SaveChangesAsync();
+        }
     }
 }
 

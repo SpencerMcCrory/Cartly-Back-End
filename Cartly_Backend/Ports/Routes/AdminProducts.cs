@@ -69,5 +69,13 @@ namespace Cartly_Backend.Ports.Routes
             }
         }
 
+        [HttpGet("purchase-history")]
+        public async Task<IActionResult> GetPurchaseHistory()
+        {
+            var purchaseHistory = await _adminProductQueries.GetPurchaseHistoryAsync();
+            return Ok(purchaseHistory);
+        }
+
+
     }
 }

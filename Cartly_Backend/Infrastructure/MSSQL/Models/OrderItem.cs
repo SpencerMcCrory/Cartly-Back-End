@@ -2,6 +2,7 @@
 {
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
+    using System.Text.Json.Serialization;
 
     public class OrderItem
     {
@@ -18,6 +19,7 @@
         public float PriceAtPurchase { get; set; }
 
         // Navigation Properties
+        [JsonIgnore]
         public Order Order { get; set; }
         public Product Product { get; set; }
     }

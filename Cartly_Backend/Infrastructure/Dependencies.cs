@@ -1,0 +1,40 @@
+﻿using Cartly_Backend.Infrastructure.Interfaces;
+using Cartly_Backend.Infrastructure.MSSQL;
+using Cartly_Backend.Infrastructure;
+using Cartly_Backend.Ports.Routes;
+using Microsoft.Extensions.DependencyInjection;
+using Cartly_Backend.Infrastructure.MSSQL.Queries;
+using Cartly_Backend.Controllers;
+using Microsoft.EntityFrameworkCore;
+
+namespace Cartly_Backend.Infrastructure
+{
+    public class Dependencies
+    {
+        public static void Configure(IServiceCollection services, IConfiguration config)
+        {
+
+            // Retrieve the connection string from appsettings
+            var connectionString = config.GetConnectionString("DefaultConnection");
+            if (string.IsNullOrEmpty(connectionString))
+            {
+                throw new InvalidOperationException("Database connection string is missing.");
+            }
+
+            // Register Database Context
+            services.AddDbContext<CartlyDbContext>(options => options.UseSqlServer(connectionString));
+
+            // Register Interfaces that will operate with Routes
+            services.AddScoped<IProfile, Profile>();
+            services.AddScoped<ICart, Cart>();
+
+            // Register Queries
+            services.AddScoped<ProfileQueries>();
+            services.AddScoped<CartQueries>();
+
+            //Register business Logic
+            services.AddScoped<ProfileController>();
+            services.AddScoped<CartController>();
+        }
+    }
+}

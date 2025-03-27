@@ -37,7 +37,7 @@ namespace Cartly_Backend.Controllers
                 };
 
                 var token = GenerateJwtToken(adminUser);
-                return Ok(new { token });
+                return Ok(new { token, user = adminUser }); // Return both token and user info
             }
 
             // Check the database for a user
@@ -53,7 +53,38 @@ namespace Cartly_Backend.Controllers
             }
 
             var userToken = GenerateJwtToken(user);
-            return Ok(new { token = userToken });
+            return Ok(new { token = userToken, user }); // Return both token and user info
+        }
+        
+        
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] UserRegisterDto registerDto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            // Check if email already exists
+            var existingUser =_authQueries.GetUserByEmail(registerDto.Email);
+            
+            if (existingUser != null)
+                return BadRequest(new { message = "Email already registered." });
+
+            // Hash password
+            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(registerDto.Password);
+
+            // Create user
+            var newUser = new User
+            {
+                UserID = Guid.NewGuid().ToString(), 
+                Name = registerDto.FullName,
+                Email = registerDto.Email,
+                Password = hashedPassword,
+                Role = "User"
+            };
+            
+            _authQueries.CreateUser(newUser);
+            
+            return Ok(new { message = "User registered successfully." });
         }
 
 
