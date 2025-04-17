@@ -19,18 +19,6 @@ builder.Configuration
     .AddJsonFile($"appsettings.{environment}.json", optional: true, reloadOnChange: true)
     .AddEnvironmentVariables();
 
-
-
-
-// Register Queries with Scoped lifetime
-builder.Services.AddScoped<ProductQueries>();
-builder.Services.AddScoped<AuthQueries>();
-builder.Services.AddScoped<AdminProductQueries>();
-
-// Register Business Logic services (Controllers)
-builder.Services.AddScoped<ProductController>();
-
-
 // Proper dependency injection
 // Register dependencies + database
 Dependencies.Configure(builder.Services, builder.Configuration);

@@ -8,33 +8,29 @@ namespace Cartly_Backend.Infrastructure.MSSQL.Queries
     public class AdminProductQueries
     {
         private readonly CartlyDbContext _context;
-        private readonly ProductController _productBusinessLogic;
 
-        public AdminProductQueries(CartlyDbContext context, ProductController productBusinessLogic)
+
+        public AdminProductQueries(CartlyDbContext context)
         {
             _context = context;
-            _productBusinessLogic = productBusinessLogic;
         }
 
-        public async Task<Product> UpdateProduct(Product existingProduct, Product updatedProduct)
+        public async Task<Models.Product?> FindProductById(string productId)
         {
-            // Update product details in business logic
-            existingProduct = _productBusinessLogic.UpdateProduct(existingProduct, updatedProduct);
+            return await _context.Products.FirstOrDefaultAsync(p => p.ProductID == productId);
+        }
 
-            _context.Products.Update(existingProduct);
+        public async Task SaveProduct(Models.Product product)
+        {
+            _context.Products.Update(product);
             await _context.SaveChangesAsync();
-            return existingProduct; 
         }
 
-        public async Task AddProduct(Product newProduct)
+        public async Task AddProduct(Models.Product newProduct)
         {
-            var existingProduct = await _context.Products.FindAsync(newProduct.ProductID);
-            
-            //Check if Id already exists
-            if (existingProduct != null)
-            {
+            var existing = await _context.Products.FindAsync(newProduct.ProductID);
+            if (existing != null)
                 throw new Exception("A product with this ID already exists.");
-            }
 
             await _context.Products.AddAsync(newProduct);
             await _context.SaveChangesAsync();
@@ -43,12 +39,11 @@ namespace Cartly_Backend.Infrastructure.MSSQL.Queries
         public async Task<List<Order>> GetPurchaseHistoryAsync()
         {
             return await _context.Orders
-                .Include(o => o.User) // Includes user info
-                .Include(o => o.OrderItems) // Includes order items
-                    .ThenInclude(oi => oi.Product) // Includes product info
-                .OrderByDescending(o => o.OrderDate) // Shows most recent orders first
+                .Include(o => o.User)
+                .Include(o => o.OrderItems)
+                    .ThenInclude(oi => oi.Product)
+                .OrderByDescending(o => o.OrderDate)
                 .ToListAsync();
         }
-
     }
 }

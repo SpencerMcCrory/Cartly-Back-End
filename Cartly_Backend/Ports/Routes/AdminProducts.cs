@@ -1,4 +1,5 @@
 ﻿using Cartly_Backend.Controllers;
+using Cartly_Backend.Infrastructure.Interfaces;
 using Cartly_Backend.Infrastructure.MSSQL.Models;
 using Cartly_Backend.Infrastructure.MSSQL.Queries;
 using Microsoft.AspNetCore.Authorization;
@@ -12,60 +13,49 @@ namespace Cartly_Backend.Ports.Routes
     //[Authorize(Roles = "Admin")] // Only admin role have access
     public class AdminProducts : ControllerBase
     {
+        private readonly IProduct _productService;
         private readonly AdminProductQueries _adminProductQueries;
-        private readonly ProductQueries _productQueries;
 
-        public AdminProducts(AdminProductQueries adminProductQueries, ProductQueries productQueries)
+        public AdminProducts(IProduct productService, AdminProductQueries adminProductQueries)
         {
+            _productService = productService;
             _adminProductQueries = adminProductQueries;
-            _productQueries = productQueries;
-
         }
 
         [HttpPut("edit/{id}")]
         public async Task<IActionResult> EditProduct(string id, [FromBody] Product updatedProduct)
         {
             if (!ModelState.IsValid)
-            {
                 return BadRequest(ModelState);
-            }
-
-            var existingProduct = await _productQueries.GetProductById(id);
-            if (existingProduct == null)
-            {
-                return NotFound("Product not found.");
-            }
 
             try
             {
-                var updated = await _adminProductQueries.UpdateProduct(existingProduct, updatedProduct);
+                var updated = await _productService.UpdateProductAsync(id, updatedProduct);
+                if (updated == null)
+                    return NotFound("Product not found.");
+
                 return Ok(new { message = "Product updated successfully!", product = updated });
             }
             catch (Exception ex)
             {
-                return StatusCode(500, "Error updating product: " + ex.Message);
+                return StatusCode(500, new { error = "Error updating product: " + ex.Message });
             }
         }
 
         [HttpPost]
         public async Task<IActionResult> CreateProduct([FromBody] Product newProduct)
         {
-            // Validate the request
             if (!ModelState.IsValid)
-            {
                 return BadRequest(ModelState);
-            }
 
             try
             {
-                // Add the product to the database
-                await _adminProductQueries.AddProduct(newProduct);
-
+                await _productService.AddProductAsync(newProduct);
                 return StatusCode(201, new { message = "Product created successfully!", product = newProduct });
             }
             catch (Exception ex)
             {
-                return StatusCode(500, "Error creating product: " + ex.Message);
+                return StatusCode(500, new { error = "Error creating product: " + ex.Message });
             }
         }
 
@@ -75,7 +65,6 @@ namespace Cartly_Backend.Ports.Routes
             var purchaseHistory = await _adminProductQueries.GetPurchaseHistoryAsync();
             return Ok(purchaseHistory);
         }
-
-
     }
+
 }

@@ -15,7 +15,7 @@ namespace Cartly_Backend.Controllers
             return price - (price * discountPercentage / 100);
         }
 
-        public Product UpdateProduct(Product existingProduct, Product updatedProduct)
+        public Infrastructure.MSSQL.Models.Product UpdateProduct(Infrastructure.MSSQL.Models.Product existingProduct, Infrastructure.MSSQL.Models.Product updatedProduct)
         {
             existingProduct.Name = updatedProduct.Name;
             existingProduct.Description = updatedProduct.Description;
