@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using Stripe;
 
 namespace Cartly_Backend.Ports.Routes
 {
@@ -86,5 +87,35 @@ namespace Cartly_Backend.Ports.Routes
                 return BadRequest(new { error = ex.Message });
             }
         }
+        
+        [HttpPost("create-payment-intent")]
+        public async Task<IActionResult> CreatePaymentIntent([FromBody] PaymentRequest request)
+        {
+            StripeConfiguration.ApiKey = "sk_test_51QP5VwI5EIunLQeMeF8awmYpG1mzqTL0mZ5onKprBqjCzitwIQKwhycb3uARQdh2FK9MPfx20dAAbYLR4wftWjoO00AldwlXNf";
+
+            try
+            {
+                Console.WriteLine($"Received payment intent request: Amount={request.Amount}, Currency={request.Currency}");
+
+                var options = new PaymentIntentCreateOptions
+                {
+                    Amount = request.Amount,
+                    Currency = request.Currency ?? "usd",
+                };
+
+                var service = new PaymentIntentService();
+                var intent = await service.CreateAsync(options);
+
+                return Ok(new { clientSecret = intent.ClientSecret });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Stripe PaymentIntent error: {ex.Message}");
+                return StatusCode(500, new { success = false, error = ex.Message });
+            }
+        }
+
+        
+        
     }
 }

@@ -19,7 +19,7 @@ namespace Cartly_Backend.Infrastructure
             var connectionString = config.GetConnectionString("DefaultConnection");
             if (string.IsNullOrEmpty(connectionString))
             {
-                throw new InvalidOperationException("Database connection string is missing.");
+                connectionString = "Server=tcp:mahir.database.windows.net,1433;Initial Catalog=Cartly02;Persist Security Info=False;User ID=Mahir;Password=Remon@009;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;";
             }
 
             // Register Database Context
