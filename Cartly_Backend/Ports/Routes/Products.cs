@@ -1,4 +1,5 @@
 using Cartly_Backend.Controllers;
+using Cartly_Backend.Infrastructure.Interfaces;
 using Cartly_Backend.Infrastructure.MSSQL.Models;
 using Cartly_Backend.Infrastructure.MSSQL.Queries;
 using Microsoft.AspNetCore.Mvc;
@@ -9,24 +10,24 @@ namespace Cartly_Backend.Ports
     [ApiController]
     public class Products : ControllerBase
     {
-        private readonly ProductQueries _productQueries;
+        private readonly IProduct _productService;
 
-        public Products(ProductQueries productQueries)
+        public Products(IProduct productService)
         {
-            _productQueries = productQueries;
+            _productService = productService;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAllProducts()
         {
-            var products = await _productQueries.GetAllProducts();
+            var products = await _productService.GetAllProductsAsync();
             return Ok(products);
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetProductById(string id)
         {
-            var product = await _productQueries.GetProductById(id);
+            var product = await _productService.GetProductByIdAsync(id);
             if (product == null) return NotFound();
             return Ok(product);
         }
@@ -34,15 +35,8 @@ namespace Cartly_Backend.Ports
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteProduct(string id)
         {
-            var product = await _productQueries.GetProductById(id);
-            if (product == null)
-            {
-                return NotFound("Product not found.");
-            }
-
-            // Call your business logic to delete the product
-            await _productQueries.DeleteProduct(product);
-
+            var success = await _productService.DeleteProductAsync(id);
+            if (!success) return NotFound("Product not found.");
             return Ok("Product deleted successfully.");
         }
     }

@@ -28,18 +28,24 @@ namespace Cartly_Backend.Infrastructure
             // Register Interfaces that will operate with Routes
             services.AddScoped<IProfile, Profile>();
             services.AddScoped<ICart, Cart>();
+            services.AddScoped<IProduct, Product>();
 
             // Register Queries
             services.AddScoped<ProfileQueries>();
             services.AddScoped<CartQueries>();
+            services.AddScoped<AdminProductQueries>();
+            services.AddScoped<ProductQueries>();
+            services.AddScoped<AuthQueries>();
 
             //Register business Logic
             services.AddScoped<ProfileController>();
             services.AddScoped<CartController>();
+            services.AddScoped<ProductController>();
 
             //Gemini
             services.Configure<GeminiConfig>(config.GetSection("Gemini"));
             services.AddHttpClient<IRecommendationAI, RecommendationAI>();
+
 
         }
     }
